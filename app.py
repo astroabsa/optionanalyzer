@@ -356,7 +356,7 @@ if not active_strikes_df.empty:
     chart_col1, chart_col2 = st.columns(2)
 
     with chart_col1:
-        st.markdown("<h5 style='text-align: center;'>OI BUILDUP</h5>", unsafe_allow_html=True)
+        st.markdown("<h5 style='text-align: center;'>POSITION BUILDUP</h5>", unsafe_allow_html=True)
         fig_oi = go.Figure()
         fig_oi.add_trace(go.Bar(
             x=active_strikes_df['strike_price'], 
@@ -377,7 +377,7 @@ if not active_strikes_df.empty:
         st.plotly_chart(fig_oi, use_container_width=True, config={'displayModeBar': False}, key="chart_oi_buildup")
 
     with chart_col2:
-        st.markdown("<h5 style='text-align: center;'>CHANGE IN OI (SESSION)</h5>", unsafe_allow_html=True)
+        st.markdown("<h5 style='text-align: center;'>CHANGE IN POSITIONS (SESSION)</h5>", unsafe_allow_html=True)
         fig_chg = go.Figure()
         fig_chg.add_trace(go.Bar(
             x=active_strikes_df['strike_price'], 
@@ -452,7 +452,7 @@ if not active_strikes_df.empty:
     row6_col1, row6_col2 = st.columns(2)
 
     with row6_col1:
-        st.markdown("<h5 style='text-align: center;'>PCR TREND</h5>", unsafe_allow_html=True)
+        st.markdown("<h5 style='text-align: center;'>MARKET TREND</h5>", unsafe_allow_html=True)
         fig_pcr = go.Figure()
         fig_pcr.add_trace(go.Scatter(
             x=st.session_state.history_df['Time_IST'], y=st.session_state.history_df['PCR'],
@@ -465,7 +465,7 @@ if not active_strikes_df.empty:
         st.plotly_chart(fig_pcr, use_container_width=True, config={'displayModeBar': False}, key="chart_pcr_trend")
 
     with row6_col2:
-        st.markdown("<h5 style='text-align: center;'>INDIA VIX TREND</h5>", unsafe_allow_html=True)
+        st.markdown("<h5 style='text-align: center;'>FEAR INDEX</h5>", unsafe_allow_html=True)
         fig_vix = go.Figure()
         fig_vix.add_trace(go.Scatter(
             x=st.session_state.history_df['Time_IST'], y=st.session_state.history_df['VIX'],
